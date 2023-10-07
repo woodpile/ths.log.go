@@ -97,6 +97,7 @@ func (l *Logger) getCtx(lv Level) *Context {
 	//get context from pool
 	ctx := l.Config.ContextPool.Get()
 	ctx.prepare(l, lv)
+
 	return ctx
 }
 

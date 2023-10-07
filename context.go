@@ -2,7 +2,9 @@ package logger
 
 import (
 	"bytes"
+	"path/filepath"
 	"reflect"
+	"runtime"
 	"time"
 )
 
@@ -222,6 +224,16 @@ func (c *Context) format() {
 			prefixCnt++
 		}
 		f.PrefixEnd(c)
+	}
+
+	if c.logger.Config.CodeLine {
+		_, file, line, ok := runtime.Caller(c.logger.Config.CodeLineSkipCaller)
+		if ok {
+			if !c.logger.Config.CodeLineLong {
+				file = filepath.Base(file)
+			}
+			f.AppendCodeLine(c, file, line)
+		}
 	}
 
 	if len(c.fk) > 0 {

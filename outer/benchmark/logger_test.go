@@ -12,7 +12,7 @@ var loggerErrTarget *logger.FakeTarget
 var Formatter = logger.Formatter(logger.DefaultFormatterSeparator)
 
 func init() {
-	Formatter = logger.Formatter(logger.DefaultFormatterJson)
+	// Formatter = logger.Formatter(logger.DefaultFormatterJson)
 
 	loggerDbgTarget = &logger.FakeTarget{
 		Level: logger.LevelDebug,
@@ -63,7 +63,7 @@ func logLong(l *logger.Logger) {
 		Z()
 }
 
-func BenchmarkLoggerShort(b *testing.B) {
+func BenchmarkLoggerNormalShort(b *testing.B) {
 	l, _ := logger.NewLogger(&logger.LoggerConfig{
 		IgnoreStdout: true,
 		Formatter:    Formatter,
@@ -74,7 +74,7 @@ func BenchmarkLoggerShort(b *testing.B) {
 	}
 }
 
-func BenchmarkLoggerMedium(b *testing.B) {
+func BenchmarkLoggerNormalMedium(b *testing.B) {
 	l, _ := logger.NewLogger(&logger.LoggerConfig{
 		IgnoreStdout: true,
 		Formatter:    Formatter,
@@ -85,7 +85,7 @@ func BenchmarkLoggerMedium(b *testing.B) {
 	}
 }
 
-func BenchmarkLoggerLong(b *testing.B) {
+func BenchmarkLoggerNormalLong(b *testing.B) {
 	l, _ := logger.NewLogger(&logger.LoggerConfig{
 		IgnoreStdout: true,
 		Formatter:    Formatter,
@@ -163,5 +163,54 @@ func BenchmarkLoggerIgnoreByTargetLong(b *testing.B) {
 	l.AddTarget(loggerErrTarget)
 	for i := 0; i < b.N; i++ {
 		logLong(l)
+	}
+}
+
+func BenchmarkLoggerWithCodeLineShort(b *testing.B) {
+	l, _ := logger.NewLogger(&logger.LoggerConfig{
+		IgnoreStdout: true,
+		Formatter:    Formatter,
+		CodeLine:     true,
+	})
+	l.AddTarget(loggerDbgTarget)
+	for i := 0; i < b.N; i++ {
+		logShort(l)
+	}
+}
+
+func BenchmarkLoggerWithCodeLineMedium(b *testing.B) {
+	l, _ := logger.NewLogger(&logger.LoggerConfig{
+		IgnoreStdout: true,
+		Formatter:    Formatter,
+		CodeLine:     true,
+	})
+	l.AddTarget(loggerDbgTarget)
+	for i := 0; i < b.N; i++ {
+		logMedium(l)
+	}
+}
+
+func BenchmarkLoggerWithCodeLineLong(b *testing.B) {
+	l, _ := logger.NewLogger(&logger.LoggerConfig{
+		IgnoreStdout: true,
+		Formatter:    Formatter,
+		CodeLine:     true,
+	})
+	l.AddTarget(loggerDbgTarget)
+	for i := 0; i < b.N; i++ {
+		logLong(l)
+	}
+}
+
+func BenchmarkLoggerWithCodeLineShortIgnoreByLevel(b *testing.B) {
+	l, _ := logger.NewLogger(&logger.LoggerConfig{
+		IgnoreStdout: true,
+		Formatter:    Formatter,
+		CodeLine:     true,
+	})
+	l.Level = logger.LevelError
+	l.AddTarget(loggerDbgTarget)
+	for i := 0; i < b.N; i++ {
+		logShort(l)
 	}
 }

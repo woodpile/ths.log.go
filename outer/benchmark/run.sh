@@ -1,7 +1,7 @@
 P_MEMPROFILE="-memprofile mem.out"
-P_MEMPROFILE=""
+# P_MEMPROFILE=""
 P_CPUPROFILE="-cpuprofile cpu.out"
-P_CPUPROFILE=""
+# P_CPUPROFILE=""
 
 go test -bench "BenchmarkLogger*" -benchmem ${P_MEMPROFILE} ${P_CPUPROFILE}
 

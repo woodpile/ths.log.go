@@ -19,4 +19,6 @@ type Formatter interface {
 	FieldEnd(ctx *Context)
 
 	AppendMessage(ctx *Context, msg string)
+
+	AppendCodeLine(ctx *Context, file string, line int)
 }

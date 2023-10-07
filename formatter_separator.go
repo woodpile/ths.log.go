@@ -82,3 +82,11 @@ func (f *FormatterSeparator) AppendMessage(ctx *Context, msg string) {
 	ctx.Buffer().WriteString(f.Separator)
 	ctx.Buffer().WriteString(msg)
 }
+
+func (f *FormatterSeparator) AppendCodeLine(ctx *Context, file string, line int) {
+	ctx.Buffer().WriteString(f.Separator)
+	ctx.Buffer().WriteString(file)
+	ctx.Buffer().WriteString(":")
+	bs := strconv.AppendInt(ctx.Buffer().AvailableBuffer(), int64(line), 10)
+	ctx.Buffer().Write(bs)
+}

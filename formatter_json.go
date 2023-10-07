@@ -119,3 +119,12 @@ func (f *FormatterJson) AppendMessage(ctx *Context, msg string) {
 	ctx.Buffer().WriteString(msg)
 	ctx.Buffer().WriteByte('"')
 }
+
+func (f *FormatterJson) AppendCodeLine(ctx *Context, file string, line int) {
+	ctx.Buffer().WriteString(`,"file":"`)
+	ctx.Buffer().WriteString(file)
+	ctx.Buffer().WriteString(`:`)
+	bs := strconv.AppendInt(ctx.Buffer().AvailableBuffer(), int64(line), 10)
+	ctx.Buffer().Write(bs)
+	ctx.Buffer().WriteByte('"')
+}

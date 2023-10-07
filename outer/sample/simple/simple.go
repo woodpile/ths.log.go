@@ -7,7 +7,15 @@ import (
 	logger "gitee.com/woodpile/wgs.ths.log.go"
 )
 
+var (
+	CodeLine     = false
+	CodeLineLong = false
+)
+
 func main() {
+	// CodeLine = true
+	// CodeLineLong = true
+
 	SimpleLine()
 	SimpleJson()
 }
@@ -16,6 +24,9 @@ func SimpleLine() {
 	cfg := &logger.LoggerConfig{
 		TimeFormat:             "%Y-%m-%d %H:%M:%S.%f",
 		TimeFormatBufferLength: 27,
+
+		CodeLine:     CodeLine,
+		CodeLineLong: CodeLineLong,
 	}
 	l, err := logger.NewLogger(cfg)
 	if err != nil {
@@ -47,6 +58,9 @@ func SimpleJson() {
 	cfg := &logger.LoggerConfig{
 		TimeFormat:             "%Y-%m-%d %H:%M:%S.%f",
 		TimeFormatBufferLength: 27,
+
+		CodeLine:     CodeLine,
+		CodeLineLong: CodeLineLong,
 
 		IgnoreStdout: true,
 		Formatter:    logger.DefaultFormatterJson,

@@ -6,6 +6,10 @@ type LoggerConfig struct {
 	TimeFormat             string //使用 github.com/phuslu/fasttime 的格式化字符串
 	TimeFormatBufferLength int
 
+	CodeLine           bool
+	CodeLineSkipCaller int
+	CodeLineLong       bool
+
 	Formatter Formatter
 
 	ContextPool IContextPool
@@ -25,5 +29,8 @@ func (cfg *LoggerConfig) FixDefault() {
 	}
 	if cfg.Formatter == nil {
 		cfg.Formatter = DefaultFormatterSeparator
+	}
+	if cfg.CodeLineSkipCaller < 2 {
+		cfg.CodeLineSkipCaller = 2
 	}
 }
