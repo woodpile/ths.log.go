@@ -30,6 +30,9 @@ type IContext interface {
 	//语句消息, 只能有一个
 	Msg(msg string) IContext
 
+	//加入错误信息, 只能有一个
+	Err(err error) IContext
+
 	//结束日志拼装并输出
 	Z()
 }
@@ -50,6 +53,7 @@ type Context struct {
 	fv_s []string
 
 	msg string
+	err error
 
 	formatted bool
 	buffer    *bytes.Buffer
@@ -96,6 +100,7 @@ func (c *Context) release() {
 	c.fv_d = c.fv_d[:0]
 	c.fv_s = c.fv_s[:0]
 	c.msg = ""
+	c.err = nil
 
 	c.buffer.Reset()
 	c.formatted = false
@@ -119,7 +124,7 @@ func (c *Context) Level() Level {
 
 func (c *Context) Pre(p string) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.pre = append(c.pre, p)
@@ -128,7 +133,7 @@ func (c *Context) Pre(p string) IContext {
 
 func (c *Context) I(k string, v int64) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.fk = append(c.fk, k)
@@ -139,7 +144,7 @@ func (c *Context) I(k string, v int64) IContext {
 
 func (c *Context) U(k string, v uint64) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.fk = append(c.fk, k)
@@ -150,7 +155,7 @@ func (c *Context) U(k string, v uint64) IContext {
 
 func (c *Context) D(k string, v float64) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.fk = append(c.fk, k)
@@ -161,7 +166,7 @@ func (c *Context) D(k string, v float64) IContext {
 
 func (c *Context) S(k string, v string) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.fk = append(c.fk, k)
@@ -172,10 +177,19 @@ func (c *Context) S(k string, v string) IContext {
 
 func (c *Context) Msg(msg string) IContext {
 	if c == nil {
-		return (*Context)(nil)
+		return c
 	}
 
 	c.msg = msg
+	return c
+}
+
+func (c *Context) Err(err error) IContext {
+	if c == nil {
+		return c
+	}
+
+	c.err = err
 	return c
 }
 
@@ -263,7 +277,12 @@ func (c *Context) format() {
 		f.FieldEnd(c)
 	}
 
-	f.AppendMessage(c, c.msg)
+	if c.msg != "" {
+		f.AppendMessage(c, c.msg)
+	}
+	if c.err != nil {
+		f.AppendError(c, c.err)
+	}
 	f.End(c)
 
 	c.buffer.WriteByte('\n')

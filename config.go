@@ -10,7 +10,7 @@ type LoggerConfig struct {
 	CodeLineSkipCaller int
 	CodeLineLong       bool
 
-	Formatter Formatter
+	Formatter IFormatter
 
 	ContextPool IContextPool
 

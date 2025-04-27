@@ -13,7 +13,7 @@ var (
 )
 
 func main() {
-	// CodeLine = true
+	CodeLine = true
 	// CodeLineLong = true
 
 	SimpleLine()
@@ -111,6 +111,7 @@ func Logging(l *logger.Logger) {
 		I("int", 87).U("uint", 87).D("float", 87.4).
 		S("key", "value").
 		Msg("Hello, world!").Z()
+	l.DBG().Msg("Get some error").Err(fmt.Errorf("error_content{\\\\\\}}]tt")).Z()
 
 	l.AppendPrefix("logger_prefix")
 	l.DBG().Msg("Hello, world!").Z()

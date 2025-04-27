@@ -5,5 +5,5 @@ import (
 )
 
 var CheckInterface_TargetStdout = logger.Target(&logger.TargetStdout{})
-var CheckInterface_FormatterSeparator = logger.Formatter(&logger.FormatterSeparator{})
-var CheckInterface_FormatterJson = logger.Formatter(&logger.FormatterJson{})
+var CheckInterface_FormatterSeparator = logger.IFormatter(&logger.FormatterSeparator{})
+var CheckInterface_FormatterJson = logger.IFormatter(&logger.FormatterJson{})
