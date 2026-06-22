@@ -83,6 +83,14 @@ func (f *FormatterSeparator) AppendMessage(ctx *Context, msg string) {
 	ctx.Buffer().WriteString(msg)
 }
 
+var FormatterSeparator_ErrorPrefix = "error: "
+
+func (f *FormatterSeparator) AppendError(ctx *Context, err error) {
+	ctx.Buffer().WriteString(f.Separator)
+	ctx.Buffer().WriteString(FormatterSeparator_ErrorPrefix)
+	ctx.Buffer().WriteString(err.Error())
+}
+
 func (f *FormatterSeparator) AppendCodeLine(ctx *Context, file string, line int) {
 	ctx.Buffer().WriteString(f.Separator)
 	ctx.Buffer().WriteString(file)

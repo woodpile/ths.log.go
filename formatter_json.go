@@ -120,6 +120,14 @@ func (f *FormatterJson) AppendMessage(ctx *Context, msg string) {
 	ctx.Buffer().WriteByte('"')
 }
 
+var FormatterJson_ErrorPrefix = `,"error":"`
+
+func (f *FormatterJson) AppendError(ctx *Context, err error) {
+	ctx.Buffer().WriteString(FormatterJson_ErrorPrefix)
+	ctx.Buffer().WriteString(err.Error())
+	ctx.Buffer().WriteByte('"')
+}
+
 func (f *FormatterJson) AppendCodeLine(ctx *Context, file string, line int) {
 	ctx.Buffer().WriteString(`,"file":"`)
 	ctx.Buffer().WriteString(file)

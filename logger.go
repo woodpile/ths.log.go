@@ -4,7 +4,7 @@ type Logger struct {
 	Config LoggerConfig
 	Level  Level
 
-	formatter Formatter
+	formatter IFormatter
 	target    []Target
 
 	prefix [][2]string

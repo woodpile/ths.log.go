@@ -1,6 +1,6 @@
 package logger
 
-type Formatter interface {
+type IFormatter interface {
 	Begin(ctx *Context)
 	End(ctx *Context)
 
@@ -19,6 +19,7 @@ type Formatter interface {
 	FieldEnd(ctx *Context)
 
 	AppendMessage(ctx *Context, msg string)
+	AppendError(ctx *Context, err error)
 
 	AppendCodeLine(ctx *Context, file string, line int)
 }

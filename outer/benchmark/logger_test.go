@@ -9,7 +9,7 @@ import (
 var loggerDbgTarget *logger.FakeTarget
 var loggerErrTarget *logger.FakeTarget
 
-var Formatter = logger.Formatter(logger.DefaultFormatterSeparator)
+var Formatter = logger.IFormatter(logger.DefaultFormatterSeparator)
 
 func init() {
 	// Formatter = logger.Formatter(logger.DefaultFormatterJson)
