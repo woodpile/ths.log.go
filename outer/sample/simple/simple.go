@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	logger "gitee.com/woodpile/wgs.ths.log.go"
+	logger "github.com/woodpile/ths.log.go"
 )
 
 var (

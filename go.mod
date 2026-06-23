@@ -1,4 +1,4 @@
-module gitee.com/woodpile/wgs.ths.log.go
+module github.com/woodpile/ths.log.go
 
 go 1.23
 

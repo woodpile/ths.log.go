@@ -7,7 +7,7 @@
 ```
 goos: linux
 goarch: amd64
-pkg: gitee.com/woodpile/wgs.ths.log.go/outer/benchmark
+pkg: github.com/woodpile/ths.log.go/outer/benchmark
 cpu: 13th Gen Intel(R) Core(TM) i7-13700H
 BenchmarkLoggerShort-20                         11206432               110.4 ns/op             0 B/op          0 allocs/op
 BenchmarkLoggerMedium-20                         5323515               222.6 ns/op             0 B/op          0 allocs/op
@@ -25,7 +25,7 @@ BenchmarkLoggerIgnoreByTargetLong-20            13388090                95.12 ns
 ```
 goos: linux
 goarch: amd64
-pkg: gitee.com/woodpile/wgs.ths.log.go/outer/benchmark
+pkg: github.com/woodpile/ths.log.go/outer/benchmark
 cpu: 13th Gen Intel(R) Core(TM) i7-13700H
 BenchmarkLoggerShort-20                         10131351               122.3 ns/op             0 B/op          0 allocs/op
 BenchmarkLoggerMedium-20                         4340043               260.1 ns/op             0 B/op          0 allocs/op

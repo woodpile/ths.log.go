@@ -1,3 +1,3 @@
-module gitee.com/woodpile/wgs.ths.log.go/outer
+module github.com/woodpile/ths.log.go/outer
 
 go 1.23

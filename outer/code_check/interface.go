@@ -1,7 +1,7 @@
 package code_check
 
 import (
-	logger "gitee.com/woodpile/wgs.ths.log.go"
+	logger "github.com/woodpile/ths.log.go"
 )
 
 var CheckInterface_TargetStdout = logger.Target(&logger.TargetStdout{})
